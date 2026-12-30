@@ -49,12 +49,13 @@
     <aside class="panel controls" aria-labelledby="{hook}-regler">
       <div class="controls-header">
         <span class="mobile-sheet-handle"></span>
+        <span class="controls-title" id="{hook}-regler">Einstellungen</span>
         <button
           class="controls-toggle"
           onclick={() => (sheetOpen = !sheetOpen)}
           aria-expanded={sheetOpen}
         >
-          <span id="{hook}-regler">Einstellungen</span>
+          <span>Einstellungen</span>
         </button>
         <button class="controls-close" onclick={() => (sheetOpen = false)} aria-label="Schließen">
           ✕

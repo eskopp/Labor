@@ -834,6 +834,7 @@
   .mobile-sheet-trigger,
   .mobile-sheet-backdrop,
   .controls-close,
+  .controls-title,
   .controls-header .mobile-sheet-handle,
   .prose-toggle {
     display: none;
@@ -956,16 +957,20 @@
       left: 0;
       right: 0;
       z-index: 50;
-      max-height: 75dvh;
+      max-height: 70dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       border-radius: 20px 20px 0 0;
       border-bottom: none;
+      border-color: var(--glass-border);
       transform: translateY(100%);
       transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-      padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0));
-      box-shadow: var(--glass-shadow-elevated);
+      padding: 0.5rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0));
+      background: var(--glass-bg-solid);
+      backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
+      -webkit-backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
+      box-shadow: 0 -4px 32px rgb(0 0 0 / 0.25);
     }
     .controls-toggle {
       display: none;
@@ -974,7 +979,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--glass-border-subtle);
     }
     .controls-header .mobile-sheet-handle {
       display: block;
@@ -982,6 +989,13 @@
       left: 50%;
       top: 0.5rem;
       transform: translateX(-50%);
+    }
+    .controls-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
     .controls-close {
       display: flex;
@@ -1145,7 +1159,72 @@
       padding-inline: 0.75rem;
     }
 
-    /* Touch-friendly controls */
+    /* Compact touch-friendly controls in bottom sheet */
+    .controls .field {
+      gap: 0.1rem;
+      margin-bottom: 0.35rem;
+    }
+    .controls .field label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .controls .field-row {
+      gap: 0.4rem;
+    }
+    .controls .field input[type='range'] {
+      height: 32px;
+      accent-color: var(--text);
+    }
+    .controls .field input[type='number'],
+    .controls .field input[type='text'] {
+      min-height: 38px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .controls .field select {
+      min-height: 38px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg);
+    }
+    .controls .button-row {
+      gap: 0.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .controls .button-row button,
+    .controls .button-row a {
+      min-height: 38px;
+      padding-inline: 0.75rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg);
+    }
+    .controls .checkbox {
+      min-height: 34px;
+      margin: 0 0 0.2rem;
+      font-size: 0.82rem;
+    }
+    .controls .checkbox input[type='checkbox'] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--text);
+    }
+    .controls .hint {
+      font-size: 0.75rem;
+      margin-bottom: 0.2rem;
+      color: var(--muted);
+    }
+
+    /* General touch targets (non-sheet) */
     .field label {
       font-size: 0.88rem;
     }
