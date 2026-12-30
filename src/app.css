@@ -351,6 +351,28 @@
       box-shadow 200ms ease,
       transform 200ms ease;
   }
+  .applet-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .applet-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    border-radius: 19px 19px 0 0;
+    background: var(--card-accent, var(--glass-border-subtle));
+    pointer-events: none;
+  }
+  .applet-card[data-category='mathematik'] {
+    --card-accent: linear-gradient(90deg, rgb(59 130 246 / 0.45), rgb(139 92 246 / 0.45));
+  }
+  .applet-card[data-category='physik'] {
+    --card-accent: linear-gradient(90deg, rgb(14 165 233 / 0.45), rgb(20 184 166 / 0.45));
+  }
+  .applet-card[data-category='chemie'] {
+    --card-accent: linear-gradient(90deg, rgb(245 158 11 / 0.45), rgb(249 115 22 / 0.45));
+  }
   @media (hover: hover) and (pointer: fine) {
     .applet-card:hover,
     .category-tile:hover {
