@@ -28,6 +28,3 @@
 
 ### Mathematik
 - Funktionenplotter — up to three functions, tangent, zeros, extrema, integral
-- Komplexe Funktionen — domain coloring, grid images, Joukowski map
-- Matrizen — 2x2 transformations, eigenvectors, determinant
-- Vektorraeume — linear independence, span, basis, coordinates in R3

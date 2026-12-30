@@ -149,23 +149,3 @@ The site builds to static HTML (adapter-static) and deploys to GitHub Pages.
   zeros, extrema and definite integral.
 - Tags: function, graph, plotter, derivative, zero, extremum, integral, parameter
 
-#### Komplexe Funktionen und Abbildungen
-- URL: /mathematik/komplexe-funktionen/
-- Domain coloring and grid image under functions like z^2, 1/z, e^z or sin z,
-  with test point and custom expression.
-- Tags: complex, mapping, domain coloring, holomorphic, Joukowski, Euler,
-  Cauchy-Riemann
-
-#### Matrizen und lineare Transformationen
-- URL: /mathematik/matrizen/
-- 2x2 matrices as mappings of the plane: grid, unit square, determinant,
-  eigenvectors, inverse and composition.
-- Tags: matrix, linear map, determinant, eigenvalue, eigenvector, transformation,
-  inverse
-
-#### Vektorraeume, Basen und lineare Unabhaengigkeit
-- URL: /mathematik/vektorraeume/
-- Enter vectors in R3 and see whether they are linearly independent, what they
-  span, whether they form a basis and what coordinates a vector has.
-- Tags: vector space, basis, linear independence, linear hull, dimension,
-  coordinates, rank
