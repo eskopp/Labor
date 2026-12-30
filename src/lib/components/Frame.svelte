@@ -19,14 +19,14 @@
   }
 
   let { canvases, hook, readouts = true, stage, children }: Props = $props();
-  let controlsCollapsed = $state(false);
+  let sheetOpen = $state(false);
 </script>
 
-<div class="kit-app" {...{ [`data-${hook}`]: '' }}>
+<div class={['kit-app', sheetOpen && 'sheet-open']} {...{ [`data-${hook}`]: '' }}>
   <div class="applet-shell">
     <div class="stage">
       {#each canvases as canvas (canvas.id)}
-        <section class="panel" aria-label={canvas.title}>
+        <section class="panel canvas-panel" aria-label={canvas.title}>
           <h2>{canvas.title}</h2>
           <canvas
             class={['kit-canvas', canvas.tall && 'kit-tall']}
@@ -38,26 +38,41 @@
       {/each}
       {@render stage?.()}
       {#if readouts}
-        <section class="panel" aria-labelledby="{hook}-werte">
+        <section class="panel readouts-panel" aria-labelledby="{hook}-werte">
           <h2 id="{hook}-werte">Messwerte</h2>
           <div data-readouts></div>
         </section>
       {/if}
     </div>
-    <aside
-      class={['panel', 'controls', controlsCollapsed && 'collapsed']}
-      aria-labelledby="{hook}-regler"
-    >
-      <button
-        class="controls-toggle"
-        onclick={() => (controlsCollapsed = !controlsCollapsed)}
-        aria-expanded={!controlsCollapsed}
-      >
-        <span id="{hook}-regler">Einstellungen</span>
-      </button>
+
+    <aside class="panel controls" aria-labelledby="{hook}-regler">
+      <div class="controls-header">
+        <span class="mobile-sheet-handle"></span>
+        <button
+          class="controls-toggle"
+          onclick={() => (sheetOpen = !sheetOpen)}
+          aria-expanded={sheetOpen}
+        >
+          <span id="{hook}-regler">Einstellungen</span>
+        </button>
+        <button class="controls-close" onclick={() => (sheetOpen = false)} aria-label="Schließen">
+          ✕
+        </button>
+      </div>
       <div data-controls></div>
     </aside>
   </div>
+
+  <button class="mobile-sheet-trigger" onclick={() => (sheetOpen = true)}>
+    <span class="mobile-sheet-handle"></span>
+    <span>Einstellungen</span>
+  </button>
+
+  {#if sheetOpen}
+    <button class="mobile-sheet-backdrop" onclick={() => (sheetOpen = false)} aria-label="Schließen"
+    ></button>
+  {/if}
+
   <article class="prose" aria-labelledby="{hook}-erklaerung">
     <h2 id="{hook}-erklaerung">Erklärung</h2>
     {@render children()}
