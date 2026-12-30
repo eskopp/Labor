@@ -54,8 +54,11 @@
   --glass-bg: rgb(255 255 255 / 0.55);
   --glass-bg-hover: rgb(255 255 255 / 0.72);
   --glass-bg-solid: rgb(255 255 255 / 0.85);
+  --glass-bg-dense: rgb(255 255 255 / 0.82);
   --glass-border: rgb(255 255 255 / 0.45);
   --glass-border-subtle: rgb(0 0 0 / 0.06);
+  --experiment-surface: #fcfcfd;
+  --experiment-border: rgb(0 0 0 / 0.08);
   --glass-blur: 24px;
   --glass-blur-heavy: 40px;
   --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.04), 0 12px 40px rgb(0 0 0 / 0.06);
@@ -90,8 +93,11 @@
   --glass-bg: rgb(28 28 30 / 0.55);
   --glass-bg-hover: rgb(28 28 30 / 0.72);
   --glass-bg-solid: rgb(28 28 30 / 0.85);
+  --glass-bg-dense: rgb(28 28 30 / 0.82);
   --glass-border: rgb(255 255 255 / 0.08);
   --glass-border-subtle: rgb(255 255 255 / 0.04);
+  --experiment-surface: #1c1c1e;
+  --experiment-border: rgb(255 255 255 / 0.06);
   --glass-blur: 24px;
   --glass-blur-heavy: 40px;
   --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.2), 0 12px 40px rgb(0 0 0 / 0.3);
@@ -322,7 +328,7 @@
   .category-tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-    gap: 1rem;
+    gap: 20px;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -334,7 +340,7 @@
     gap: 0.35rem;
     height: 100%;
     padding: 1.25rem;
-    border-radius: var(--fam-radius);
+    border-radius: 20px;
     box-shadow: var(--glass-shadow);
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -448,7 +454,7 @@
   /* Applet shell: shared by all applets */
   .applet-shell {
     display: grid;
-    gap: 1rem;
+    gap: 20px;
     grid-template-columns: minmax(0, 1fr) 20rem;
     align-items: start;
   }
@@ -459,17 +465,28 @@
   }
   .panel {
     padding: 1.25rem;
-    border-radius: var(--fam-radius);
+    border-radius: 16px;
     box-shadow: var(--glass-shadow);
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
+    background: var(--glass-bg-dense);
     border: 1px solid var(--glass-border);
   }
   .panel h2 {
     margin: 0 0 0.75rem;
     font-size: 0.95rem;
     font-weight: 600;
+  }
+  /* Canvas panels stay fully opaque */
+  .stage .panel:has(canvas) {
+    background: var(--experiment-surface);
+    border-color: var(--experiment-border);
+  }
+  .stage canvas {
+    background: var(--experiment-surface);
+  }
+  /* Controls sidebar — dense glass material */
+  .controls {
+    background: var(--glass-bg-dense);
+    border-color: var(--glass-border);
   }
   .stage {
     display: grid;
@@ -529,8 +546,11 @@
   }
   .readout dd {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.375rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
   }
   .legend {
     display: flex;
