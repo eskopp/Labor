@@ -3,6 +3,12 @@
   import Seo from '#lib/components/Seo.svelte';
   import { applets, appletsIn } from '../data/applets';
   import { categories } from '../data/categories';
+
+  let activeFilter = $state<string | null>(null);
+  const filtered = $derived(
+    activeFilter ? applets.filter((a) => a.category === activeFilter) : applets,
+  );
+  const categoriesWithApplets = $derived(categories.filter((c) => appletsIn(c.id).length > 0));
 </script>
 
 <Seo
@@ -12,43 +18,38 @@
 
 <div class="wrap" data-search-root>
   <section class="intro" aria-labelledby="titel">
-    <h1 id="titel">Verstehen durch Ausprobieren</h1>
-    <p>
-      Interaktive Simulationen, Visualisierungen und Werkzeuge, direkt im Browser. Regler verändern,
-      Ergebnisse sehen, Gleichungen nachlesen.
-    </p>
+    <h1 id="titel">Experimente</h1>
+    <p>Interaktive Simulationen aus Physik, Chemie und Mathematik.</p>
   </section>
 
-  <section aria-labelledby="kategorien">
-    <h2 class="section-title" id="kategorien">Fachgebiete</h2>
-    <div class="category-tiles">
-      {#each categories as category (category.id)}
-        {@const count = appletsIn(category.id).length}
-        <a class="category-tile" href="/{category.id}/">
-          <strong>
-            {category.title}
-            {#if count > 0}<span class="count">{count}</span>{/if}
-          </strong>
-          <span>
-            {category.description}
-            {count === 0 ? ' Noch keine Applets.' : ''}
-          </span>
-        </a>
-      {/each}
-    </div>
-  </section>
+  <nav class="filter-bar" aria-label="Nach Fachgebiet filtern">
+    <button
+      class={['filter-pill', activeFilter === null && 'active']}
+      onclick={() => (activeFilter = null)}
+    >
+      Alle
+    </button>
+    {#each categoriesWithApplets as category (category.id)}
+      <button
+        class={['filter-pill', activeFilter === category.id && 'active']}
+        onclick={() => (activeFilter = activeFilter === category.id ? null : category.id)}
+      >
+        {category.title}
+      </button>
+    {/each}
+  </nav>
 
-  <section aria-labelledby="alle">
-    <h2 class="section-title" id="alle">Alle Applets</h2>
+  <section aria-labelledby="experimente">
+    <h2 class="visually-hidden" id="experimente">Experimente</h2>
     <p class="search-state" role="status" data-search-state></p>
-    {#if applets.length > 0}
+    {#if filtered.length > 0}
       <ul class="card-grid">
-        {#each applets as applet (applet.href)}
+        {#each filtered as applet (applet.href)}
           <AppletCard {applet} />
         {/each}
       </ul>
     {:else}
-      <p class="empty-state">Die ersten Applets sind in Arbeit.</p>
+      <p class="empty-state">Keine Experimente in dieser Kategorie.</p>
     {/if}
   </section>
 </div>

@@ -49,6 +49,22 @@
   --radius: 0.875rem;
   --font-ui: var(--fam-font);
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Glass morphism */
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-bg-hover: rgb(255 255 255 / 0.72);
+  --glass-bg-solid: rgb(255 255 255 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.45);
+  --glass-border-subtle: rgb(0 0 0 / 0.06);
+  --glass-blur: 24px;
+  --glass-blur-heavy: 40px;
+  --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.04), 0 12px 40px rgb(0 0 0 / 0.06);
+  --glass-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.06), 0 16px 48px rgb(0 0 0 / 0.08);
+  --glass-shadow-elevated: 0 8px 32px rgb(0 0 0 / 0.08), 0 24px 60px rgb(0 0 0 / 0.1);
+  --glass-inset: inset 0 0.5px 0 rgb(255 255 255 / 0.6);
+  --glass-gradient-spot: rgb(200 210 230 / 0.4);
+  --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root[data-theme='dark'] {
@@ -69,6 +85,22 @@
   --plot-b: #ff9d5c;
   --plot-c: #5fd6a0;
   --plot-d: #c4a0ff;
+
+  /* Glass morphism dark */
+  --glass-bg: rgb(28 28 30 / 0.55);
+  --glass-bg-hover: rgb(28 28 30 / 0.72);
+  --glass-bg-solid: rgb(28 28 30 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-border-subtle: rgb(255 255 255 / 0.04);
+  --glass-blur: 24px;
+  --glass-blur-heavy: 40px;
+  --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.2), 0 12px 40px rgb(0 0 0 / 0.3);
+  --glass-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.25), 0 16px 48px rgb(0 0 0 / 0.35);
+  --glass-shadow-elevated: 0 8px 32px rgb(0 0 0 / 0.3), 0 24px 60px rgb(0 0 0 / 0.4);
+  --glass-inset: inset 0 0.5px 0 rgb(255 255 255 / 0.06);
+  --glass-gradient-spot: rgb(30 40 80 / 0.5);
+  --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* A layer, so that the utilities of the shadcn components win over these rules. */
@@ -86,7 +118,9 @@
 
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, var(--glass-gradient-spot) 0%, transparent 100%),
+      var(--bg);
     color: var(--text);
     font-family: var(--font-ui);
     font-size: 1rem;
@@ -125,7 +159,9 @@
     top: -4rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background: var(--bg);
+    background: var(--glass-bg-solid);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--focus);
     border-radius: var(--radius);
     color: var(--text);
@@ -153,9 +189,10 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: var(--fam-bar);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--glass-bg-solid);
+    backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
+    -webkit-backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
+    border-bottom: 1px solid var(--glass-border-subtle);
   }
   .family {
     display: flex;
@@ -188,55 +225,96 @@
   }
 
   .category-bar {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--glass-border-subtle);
   }
   .category-bar .wrap {
     display: flex;
-    gap: 1.5rem;
+    gap: 0.5rem;
     overflow-x: auto;
-    padding-block: 0.4rem 0;
+    padding-block: 0.5rem 0.4rem;
     scrollbar-width: thin;
   }
   .category-link {
     flex: none;
-    padding-block: 0.4rem 0.6rem;
-    border-bottom: 1px solid transparent;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
+    transition:
+      background var(--transition-smooth),
+      color var(--transition-smooth);
   }
   .category-link:hover {
     color: var(--text);
+    background: var(--glass-bg);
   }
   .category-link[aria-current='page'] {
     color: var(--text);
     font-weight: 600;
+    background: var(--glass-bg-hover);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   /* Start page */
   .intro {
-    padding-block: clamp(3rem, 9vw, 6rem) clamp(1rem, 4vw, 2rem);
+    padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(0.5rem, 2vw, 1rem);
   }
   .intro h1 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.9rem, 5vw, 2.8rem);
-    font-weight: 700;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 650;
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   .intro p {
     max-width: 52ch;
     margin: 0;
     color: var(--muted);
+    font-size: 1rem;
   }
   .section-title {
-    margin: 3.5rem 0 1rem;
+    margin: 3.5rem 0 1.25rem;
     color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  /* Filter pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .filter-pill {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+  .filter-pill:hover {
+    color: var(--text);
+    background: var(--glass-bg-hover);
+  }
+  .filter-pill.active {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   /* Cards and subject tiles */
@@ -257,14 +335,23 @@
     height: 100%;
     padding: 1.25rem;
     border-radius: var(--fam-radius);
-    box-shadow: var(--fam-shadow);
-    background: var(--surface);
+    box-shadow: var(--glass-shadow);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
     color: var(--text);
     text-decoration: none;
+    transition:
+      background 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
   }
-  .applet-card:hover,
-  .category-tile:hover {
-    background: var(--surface-2);
+  @media (hover: hover) and (pointer: fine) {
+    .applet-card:hover,
+    .category-tile:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-3px);
+    }
   }
   .card-title,
   .category-tile strong {
@@ -309,7 +396,7 @@
   /* Footer */
   .site-footer {
     margin-top: 6rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--glass-border-subtle);
     color: var(--muted);
     font-size: 0.85rem;
   }
@@ -373,8 +460,11 @@
   .panel {
     padding: 1.25rem;
     border-radius: var(--fam-radius);
-    box-shadow: var(--fam-shadow);
-    background: var(--surface);
+    box-shadow: var(--glass-shadow);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
   }
   .panel h2 {
     margin: 0 0 0.75rem;
@@ -541,9 +631,11 @@
     width: min(100% - 2rem, 26rem);
     margin: auto;
     padding: 1.25rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--glass-border);
     border-radius: calc(var(--radius) * 1.4);
-    background: var(--surface);
+    background: var(--glass-bg-solid);
+    backdrop-filter: blur(var(--glass-blur-heavy));
+    -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
     color: var(--text);
   }
   .install-help h2 {
@@ -582,10 +674,12 @@
     z-index: 60;
     width: min(100% - 2rem, 22rem);
     padding: 1rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--glass-border);
     border-radius: calc(var(--radius) * 1.4);
-    background: var(--surface);
-    box-shadow: 0 8px 30px rgb(0 0 0 / 0.18);
+    background: var(--glass-bg-solid);
+    backdrop-filter: blur(var(--glass-blur-heavy));
+    -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
+    box-shadow: var(--glass-shadow-elevated);
   }
   .update-notice p {
     margin: 0.25rem 0 0.75rem;
