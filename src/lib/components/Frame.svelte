@@ -20,6 +20,7 @@
 
   let { canvases, hook, readouts = true, stage, children }: Props = $props();
   let sheetOpen = $state(false);
+  let proseExpanded = $state(false);
 </script>
 
 <div class={['kit-app', sheetOpen && 'sheet-open']} {...{ [`data-${hook}`]: '' }}>
@@ -73,7 +74,20 @@
     ></button>
   {/if}
 
-  <article class="prose" aria-labelledby="{hook}-erklaerung">
+  <button
+    class="prose-toggle"
+    onclick={() => (proseExpanded = !proseExpanded)}
+    aria-expanded={proseExpanded}
+    aria-controls="{hook}-erklaerung-body"
+  >
+    {proseExpanded ? 'Weniger' : 'Mehr anzeigen'}
+  </button>
+  <article
+    id="{hook}-erklaerung-body"
+    class={['prose', proseExpanded && 'expanded']}
+    aria-labelledby="{hook}-erklaerung"
+    role="region"
+  >
     <h2 id="{hook}-erklaerung">Erklärung</h2>
     {@render children()}
   </article>
