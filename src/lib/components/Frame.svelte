@@ -19,6 +19,7 @@
   }
 
   let { canvases, hook, readouts = true, stage, children }: Props = $props();
+  let controlsCollapsed = $state(false);
 </script>
 
 <div class="kit-app" {...{ [`data-${hook}`]: '' }}>
@@ -43,8 +44,17 @@
         </section>
       {/if}
     </div>
-    <aside class="panel controls" aria-labelledby="{hook}-regler">
-      <h2 id="{hook}-regler">Einstellungen</h2>
+    <aside
+      class={['panel', 'controls', controlsCollapsed && 'collapsed']}
+      aria-labelledby="{hook}-regler"
+    >
+      <button
+        class="controls-toggle"
+        onclick={() => (controlsCollapsed = !controlsCollapsed)}
+        aria-expanded={!controlsCollapsed}
+      >
+        <span id="{hook}-regler">Einstellungen</span>
+      </button>
       <div data-controls></div>
     </aside>
   </div>

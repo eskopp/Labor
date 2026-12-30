@@ -30,16 +30,16 @@
 
 :root {
   color-scheme: light;
-  --bg: var(--fam-bg);
-  --surface: var(--fam-surface);
-  --surface-2: var(--fam-chip);
-  --text: var(--fam-text);
-  --muted: var(--fam-muted);
-  --line: var(--fam-line);
-  --accent: var(--fam-accent-fill);
+  --bg: #f2f2f2;
+  --surface: #fff;
+  --surface-2: #e8e8e8;
+  --text: #171717;
+  --muted: #595959;
+  --line: #d4d4d4;
+  --accent: #262626;
   --accent-ink: #fff;
-  --focus: var(--fam-accent);
-  --danger: oklch(0.577 0.245 27.325);
+  --focus: #262626;
+  --danger: #333;
   --plot-grid: oklch(0.922 0 0);
   --plot-axis: oklch(0.556 0 0);
   --plot-a: #2b46d4;
@@ -51,37 +51,37 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Glass morphism */
-  --glass-bg: rgb(255 255 255 / 0.55);
-  --glass-bg-hover: rgb(255 255 255 / 0.72);
+  --glass-bg: rgb(255 255 255 / 0.34);
+  --glass-bg-hover: rgb(255 255 255 / 0.58);
   --glass-bg-solid: rgb(255 255 255 / 0.85);
-  --glass-bg-dense: rgb(255 255 255 / 0.82);
-  --glass-border: rgb(255 255 255 / 0.45);
-  --glass-border-subtle: rgb(0 0 0 / 0.06);
-  --experiment-surface: #fcfcfd;
+  --glass-bg-dense: rgb(255 255 255 / 0.48);
+  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-border-subtle: rgb(0 0 0 / 0.12);
+  --experiment-surface: #fcfcfc;
   --experiment-border: rgb(0 0 0 / 0.08);
-  --glass-blur: 24px;
+  --glass-blur: 20px;
   --glass-blur-heavy: 40px;
-  --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.04), 0 12px 40px rgb(0 0 0 / 0.06);
-  --glass-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.06), 0 16px 48px rgb(0 0 0 / 0.08);
+  --glass-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 10px 32px rgb(0 0 0 / 0.12);
+  --glass-shadow-hover: 0 0 0 1px rgb(0 0 0 / 0.1), 0 16px 48px rgb(0 0 0 / 0.16);
   --glass-shadow-elevated: 0 8px 32px rgb(0 0 0 / 0.08), 0 24px 60px rgb(0 0 0 / 0.1);
-  --glass-inset: inset 0 0.5px 0 rgb(255 255 255 / 0.6);
-  --glass-gradient-spot: rgb(200 210 230 / 0.4);
+  --glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glass-gradient-spot: rgb(0 0 0 / 0.06);
   --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: var(--fam-bg);
-  --surface: var(--fam-surface);
-  --surface-2: var(--fam-chip);
-  --text: var(--fam-text);
-  --muted: var(--fam-muted);
-  --line: var(--fam-line);
-  --accent: var(--fam-accent-fill);
-  --accent-ink: #fff;
-  --focus: var(--fam-accent);
-  --danger: oklch(0.704 0.191 22.216);
+  --bg: #101010;
+  --surface: #202020;
+  --surface-2: #2c2c2c;
+  --text: #f5f5f5;
+  --muted: #b0b0b0;
+  --line: #404040;
+  --accent: #ededed;
+  --accent-ink: #141414;
+  --focus: #ededed;
+  --danger: #ddd;
   --plot-grid: oklch(1 0 0 / 10%);
   --plot-axis: oklch(0.708 0 0);
   --plot-a: #8da0ff;
@@ -90,21 +90,21 @@
   --plot-d: #c4a0ff;
 
   /* Glass morphism dark */
-  --glass-bg: rgb(28 28 30 / 0.55);
-  --glass-bg-hover: rgb(28 28 30 / 0.72);
-  --glass-bg-solid: rgb(28 28 30 / 0.85);
-  --glass-bg-dense: rgb(28 28 30 / 0.82);
-  --glass-border: rgb(255 255 255 / 0.11);
-  --glass-border-subtle: rgb(255 255 255 / 0.05);
-  --experiment-surface: #1c1c1e;
+  --glass-bg: rgb(32 32 32 / 0.34);
+  --glass-bg-hover: rgb(42 42 42 / 0.58);
+  --glass-bg-solid: rgb(28 28 28 / 0.85);
+  --glass-bg-dense: rgb(32 32 32 / 0.48);
+  --glass-border: rgb(255 255 255 / 0.24);
+  --glass-border-subtle: rgb(255 255 255 / 0.12);
+  --experiment-surface: #1c1c1c;
   --experiment-border: rgb(255 255 255 / 0.06);
-  --glass-blur: 24px;
+  --glass-blur: 20px;
   --glass-blur-heavy: 40px;
-  --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.2), 0 12px 40px rgb(0 0 0 / 0.3);
-  --glass-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.25), 0 16px 48px rgb(0 0 0 / 0.35);
+  --glass-shadow: 0 10px 32px rgb(0 0 0 / 0.38);
+  --glass-shadow-hover: 0 16px 48px rgb(0 0 0 / 0.45);
   --glass-shadow-elevated: 0 8px 32px rgb(0 0 0 / 0.3), 0 24px 60px rgb(0 0 0 / 0.4);
-  --glass-inset: inset 0 0.5px 0 rgb(255 255 255 / 0.06);
-  --glass-gradient-spot: rgb(56 62 76 / 0.35);
+  --glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --glass-gradient-spot: rgb(255 255 255 / 0.04);
   --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -125,7 +125,12 @@
   body {
     margin: 0;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -20%, var(--glass-gradient-spot) 0%, transparent 100%),
+      radial-gradient(ellipse 75rem 46rem at 12% 0, var(--glass-gradient-spot), transparent 80%),
+      radial-gradient(
+        ellipse 62rem 48rem at 95% 35rem,
+        var(--glass-gradient-spot),
+        transparent 75%
+      ),
       var(--bg);
     color: var(--text);
     font-family: var(--font-ui);
@@ -150,7 +155,7 @@
   }
 
   a {
-    color: var(--fam-accent);
+    color: var(--text);
     text-underline-offset: 0.18em;
   }
 
@@ -188,6 +193,11 @@
   .wrap {
     width: min(100% - 2.5rem, 72rem);
     margin-inline: auto;
+  }
+  .wrap:has(.applet-shell) {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(0.75rem, 1.5vw, 1.5rem);
   }
 
   /* Header */
@@ -261,10 +271,9 @@
     background: var(--glass-bg);
   }
   .category-link[aria-current='page'] {
-    color: var(--text);
+    color: var(--accent-ink);
+    background: var(--accent);
     font-weight: 600;
-    background: var(--glass-bg-hover);
-    box-shadow: var(--glass-inset);
   }
 
   /* Start page */
@@ -353,36 +362,10 @@
       box-shadow 200ms ease,
       transform 200ms ease;
   }
-  .applet-card {
-    position: relative;
-    overflow: hidden;
-  }
-  .applet-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    border-radius: 19px 19px 0 0;
-    background: var(--card-accent, var(--glass-border-subtle));
-    pointer-events: none;
-  }
-  .applet-card[data-category='mathematik'] {
-    --card-accent: linear-gradient(90deg, rgb(59 130 246 / 0.45), rgb(139 92 246 / 0.45));
-  }
-  .applet-card[data-category='physik'] {
-    --card-accent: linear-gradient(90deg, rgb(14 165 233 / 0.45), rgb(20 184 166 / 0.45));
-  }
-  .applet-card[data-category='chemie'] {
-    --card-accent: linear-gradient(90deg, rgb(245 158 11 / 0.45), rgb(249 115 22 / 0.45));
-  }
-  :root[data-theme='dark'] .applet-card[data-category='mathematik'] {
-    --card-accent: linear-gradient(90deg, rgb(59 130 246 / 0.55), rgb(139 92 246 / 0.55));
-  }
-  :root[data-theme='dark'] .applet-card[data-category='physik'] {
-    --card-accent: linear-gradient(90deg, rgb(14 165 233 / 0.55), rgb(20 184 166 / 0.55));
-  }
-  :root[data-theme='dark'] .applet-card[data-category='chemie'] {
-    --card-accent: linear-gradient(90deg, rgb(245 158 11 / 0.55), rgb(249 115 22 / 0.55));
+  .applet-card,
+  .category-tile {
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
   }
   @media (hover: hover) and (pointer: fine) {
     .applet-card:hover,
@@ -487,9 +470,12 @@
   /* Applet shell: shared by all applets */
   .applet-shell {
     display: grid;
-    gap: 20px;
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: clamp(0.75rem, 1vw, 1rem);
+    grid-template-columns: minmax(0, 1fr) 16rem;
     align-items: start;
+  }
+  .applet-shell:has(.controls.collapsed) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   @media (max-width: 62rem) {
     .applet-shell {
@@ -497,29 +483,66 @@
     }
   }
   .panel {
-    padding: 1.25rem;
+    padding: clamp(0.75rem, 1vw, 1.25rem);
     border-radius: 16px;
     box-shadow: var(--glass-shadow);
     background: var(--glass-bg-dense);
     border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
   }
   .panel h2 {
     margin: 0 0 0.75rem;
     font-size: 0.95rem;
     font-weight: 600;
   }
-  /* Canvas panels stay fully opaque */
+  /* Canvas panels stay fully opaque — the experiment IS the content */
   .stage .panel:has(canvas) {
     background: var(--experiment-surface);
     border-color: var(--experiment-border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .stage canvas {
     background: var(--experiment-surface);
   }
-  /* Controls sidebar — dense glass material */
+  /* Controls sidebar — glass material, collapsible */
   .controls {
     background: var(--glass-bg-dense);
     border-color: var(--glass-border);
+    transition: width var(--transition-smooth);
+  }
+  .controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+  }
+  .controls-toggle::after {
+    content: '\2039';
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform var(--transition-smooth);
+  }
+  .controls.collapsed .controls-toggle::after {
+    transform: rotate(180deg);
+  }
+  .controls.collapsed [data-controls] {
+    display: none;
+  }
+  .controls.collapsed {
+    width: auto;
+    min-width: 3rem;
   }
   .stage {
     display: grid;
