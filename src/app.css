@@ -195,10 +195,13 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: var(--glass-bg-solid);
+    background: color-mix(in srgb, var(--glass-bg-solid) 70%, var(--glass-bg));
     backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
     -webkit-backdrop-filter: saturate(180%) blur(var(--glass-blur-heavy));
     border-bottom: 1px solid var(--glass-border-subtle);
+    box-shadow:
+      var(--glass-inset),
+      0 2px 8px rgb(0 0 0 / 0.06);
   }
   .family {
     display: flex;
@@ -217,10 +220,10 @@
     padding-block: 0.7rem 0.35rem;
   }
   .brand {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     color: var(--text);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    letter-spacing: -0.025em;
     text-decoration: none;
   }
   .header-search {
@@ -231,7 +234,7 @@
   }
 
   .category-bar {
-    border-bottom: 1px solid var(--glass-border-subtle);
+    border-bottom: 0;
   }
   .category-bar .wrap {
     display: flex;
@@ -261,8 +264,7 @@
     color: var(--text);
     font-weight: 600;
     background: var(--glass-bg-hover);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-inset);
   }
 
   /* Start page */
@@ -802,4 +804,19 @@
   .related ul {
     list-style: disc;
   }
+}
+
+/* Outside @layer so these override shadcn input utilities */
+#site-search {
+  border-color: var(--glass-border-subtle);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-inset);
+  padding-inline: 0.85rem;
+}
+
+#site-search:focus-visible {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
