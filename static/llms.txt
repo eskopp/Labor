@@ -1,7 +1,7 @@
 # Labor — Interactive Science Experiments
 
-> A progressive web app with interactive physics, chemistry and mathematics
-> experiments for university-level education and presentations.
+> A progressive web app with interactive science experiments for university-level
+> education and presentations.
 
 - URL: https://labor.erikskopp.de
 - Author: Erik Skopp
@@ -13,15 +13,12 @@
 
 ## Purpose
 
-Labor provides large, self-contained simulations with their own page — many-body
-problems, gyroscopes, numerical solutions of differential equations, quantum
-simulations, three-dimensional orbitals, molecular dynamics and complex reaction
-models. Each experiment has interactive controls, real-time visualization and a
-written explanation.
+Labor provides large, self-contained simulations with their own page. Each
+experiment has interactive controls, real-time visualization and a written
+explanation. Additional experiments are available on the site branch.
 
 The companion site https://studium.erikskopp.de hosts the textbook articles with
-small inline applets. Labor holds the full simulations that are too complex for
-inline use. Links go both ways.
+small inline applets.
 
 ## Architecture
 
@@ -33,113 +30,11 @@ Each experiment lives in `src/applets/<category>/<slug>/` with:
 - `ui.ts` — control wiring
 - `Applet.svelte` — markup and explanation text
 
-Shared infrastructure:
-- `Frame.svelte` — layout with canvases, readouts panel, controls panel, explanation
-- `kit.ts` — control builder (slider, select, checkbox, text, buttons, hint),
-  readout display, theme palette, animation loop
-- `plot.ts` — axes, grid, curves, dots in data coordinates
-- `view.ts` — pan and zoom gestures on canvases
-
 The site builds to static HTML (adapter-static) and deploys to GitHub Pages.
 
 ---
 
 ## Experiments
-
-### Physik
-
-#### Mathematisches Pendel
-- URL: /physik/pendel/
-- Nonlinear pendulum motion with damping and energy display, compared to the
-  small-angle approximation. Runge-Kutta integration, phase space plot.
-- Tags: pendulum, oscillation, mechanics, energy, differential equation
-
-#### Doppelpendel und deterministisches Chaos
-- URL: /physik/doppelpendel/
-- Two coupled pendulums: regular normal modes at small angles, chaotic motion at
-  large angles. Two nearly identical copies with measured Lyapunov exponent.
-- Tags: double pendulum, chaos, Lyapunov, Lagrange, nonlinear, butterfly effect
-
-#### Schwerer Kreisel
-- URL: /physik/kreisel/
-- Precession and nutation of a heavy symmetric top with Lagrange equations,
-  energy display and the simple approximation for comparison.
-- Tags: gyroscope, precession, nutation, angular momentum, torque, Euler
-
-#### Freier Kreisel und die labile mittlere Achse
-- URL: /physik/freier-kreisel/
-- Torque-free rigid body following Euler's equations: stable rotation around the
-  smallest and largest axis, flip around the intermediate axis (tennis racket
-  theorem / Dzhanibekov effect), polhodes on the angular momentum sphere.
-- Tags: gyroscope, Euler, free rotation axes, inertia tensor, tennis racket,
-  Dzhanibekov, polhode, rigid body
-
-#### Kardanisch aufgehängter Kreisel
-- URL: /physik/kardanischer-kreisel/
-- Rotor with two Cardan frames whose three axes intersect at the center of mass:
-  fixed angular momentum axis in space, Cardan angles, gimbal lock, external
-  torque and additional weight.
-- Tags: gyroscope, Cardan, gimbal, gimbal lock, angular momentum, torque,
-  precession
-
-#### N-Koerper-Gravitationssimulation
-- URL: /physik/n-koerper/
-- Two, three or many bodies under gravity: Kepler orbit, figure-eight, Lagrange
-  triangle, Pythagorean problem and star cluster with comparison of integration
-  methods (Euler, Leapfrog/Verlet, Runge-Kutta).
-- Tags: gravitation, n-body, three-body problem, Kepler, planet orbit, integrator,
-  Leapfrog, chaos
-
-#### Rutherford-Streuung
-- URL: /physik/rutherford-streuung/
-- Trajectories of alpha particles and protons in the Coulomb field of a nucleus,
-  scattering angle, closest approach distance and the Rutherford cross section
-  in a simulated beam.
-- Tags: Rutherford, scattering, atomic nucleus, Coulomb, cross section, alpha,
-  Geiger Marsden
-
-#### Schroedinger-Gleichung in einer Dimension
-- URL: /physik/schroedinger-gleichung/
-- Stationary states and wave packets in the harmonic oscillator, potential well,
-  double well and at barrier and step, with tunnelling effect and comparison with
-  theory. Crank-Nicolson integration.
-- Tags: Schroedinger, quantum mechanics, wave packet, tunnelling, potential well,
-  harmonic oscillator, Crank-Nicolson
-
-### Chemie
-
-#### Atomorbitale in 3D
-- URL: /chemie/atomorbitale/
-- Hydrogen atom orbitals as three-dimensional point clouds with sign of the wave
-  function, radial probability distribution and nodal surfaces.
-- Tags: orbital, atom, quantum mechanics, hydrogen, wave function, nodes, s p d f
-
-#### Molekuelorbitaldiagramme
-- URL: /chemie/molekuelorbitale/
-- MO schemes of diatomic molecules H2 to Ne2 and their ions with electron
-  occupation, bond order and magnetism.
-- Tags: molecular orbital, MO theory, bond order, oxygen, paramagnetism, LCAO,
-  nitrogen
-
-#### Molekuelschwingungen und IR-Spektroskopie
-- URL: /chemie/molekuelschwingungen/
-- Morse potential, vibrational levels and overtones of diatomic molecules and the
-  normal modes of CO2 and H2O with IR activity.
-- Tags: vibration, Morse, infrared, IR spectroscopy, normal modes, CO2,
-  anharmonicity, HCl
-
-#### Chemische Oszillationen
-- URL: /chemie/chemische-oszillationen/
-- The Brusselator as a documented model of oscillating reactions: phase space,
-  time series, limit cycle and bifurcation diagram.
-- Tags: oscillation, Brusselator, limit cycle, bifurcation, Hopf,
-  Belousov-Zhabotinsky, nonlinear dynamics
-
-#### Wasserstoffatom und Spektroskopie
-- URL: /chemie/wasserstoffspektrum/
-- Energy levels and spectral lines of hydrogen, deuterium and He+: Lyman, Balmer
-  and Paschen series with wavelength, energy and color.
-- Tags: spectrum, Balmer, Lyman, Paschen, Rydberg, Bohr, line spectrum, hydrogen
 
 ### Mathematik
 
@@ -148,4 +43,3 @@ The site builds to static HTML (adapter-static) and deploys to GitHub Pages.
 - Plot up to three functions with parameters, pan and zoom, with tangent line,
   zeros, extrema and definite integral.
 - Tags: function, graph, plotter, derivative, zero, extremum, integral, parameter
-

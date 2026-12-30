@@ -1,6 +1,6 @@
 # Labor
 
-> Interactive physics, chemistry and mathematics experiments as a progressive web app.
+> Interactive science experiments as a progressive web app.
 
 - URL: https://labor.erikskopp.de
 - Stack: SvelteKit, TypeScript, Tailwind CSS
@@ -8,23 +8,6 @@
 - Offline: full PWA, no backend, no external requests at runtime
 
 ## Experiments
-
-### Physik
-- Mathematisches Pendel — nonlinear pendulum with damping and energy display
-- Doppelpendel — double pendulum, deterministic chaos, Lyapunov exponent
-- Schwerer Kreisel — precession and nutation with Lagrange equations
-- Freier Kreisel — torque-free rigid body, tennis racket theorem
-- Kardanischer Kreisel — Cardan-mounted gyroscope, gimbal lock
-- N-Koerper-Gravitationssimulation — Kepler orbits, figure-eight, star clusters
-- Rutherford-Streuung — alpha particle scattering, cross section
-- Schroedinger-Gleichung — stationary states, wave packets, tunnelling
-
-### Chemie
-- Atomorbitale in 3D — hydrogen orbitals as point clouds
-- Molekuelorbitaldiagramme — MO schemes H2 to Ne2
-- Molekuelschwingungen — Morse potential, IR spectroscopy, normal modes
-- Chemische Oszillationen — Brusselator, limit cycles, bifurcation
-- Wasserstoffspektrum — energy levels, Balmer/Lyman/Paschen series
 
 ### Mathematik
 - Funktionenplotter — up to three functions, tangent, zeros, extrema, integral
